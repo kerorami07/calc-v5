@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Investment rate</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+direction:rtl;
+color:white;
+text-align:center;
+}
+
+.container{
+max-width:420px;
+margin:30px auto;
+padding:20px;
+background:rgba(255,255,255,0.08);
+border-radius:20px;
+backdrop-filter:blur(15px);
+box-shadow:0 0 25px rgba(0,0,0,0.5);
+}
+
+h2{
+color:#ffd700;
+margin-bottom:15px;
+}
+
+input{
+width:100%;
+padding:14px;
+margin-top:10px;
+border-radius:12px;
+border:none;
+font-size:16px;
+background:rgba(255,255,255,0.15);
+color:white;
+}
+
+input::placeholder{
+color:#ddd;
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:15px;
+border:none;
+border-radius:12px;
+font-size:17px;
+background:linear-gradient(45deg,#ffd700,#ffb300);
+color:black;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.card{
+background:rgba(0,0,0,0.35);
+padding:12px;
+border-radius:12px;
+margin-top:10px;
+font-size:18px;
+}
+
+table{
+width:100%;
+margin-top:15px;
+border-collapse:collapse;
+font-size:14px;
+}
+
+td,th{
+border-bottom:1px solid rgba(255,255,255,0.2);
+padding:6px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>لاستثمار الفاخرة</h2>
+
+<input id="amount" type="number" placeholder="💰 المبلغ الحالي">
+<input id="rate" type="number" value="19" placeholder="📈 نسبة العائد %">
+<input id="months" type="number" placeholder="📅 عدد الشهور">
+
+<button onclick="calc()">احسب الاستثمار</button>
+
+<div id="final" class="card"></div>
+<div id="monthly" class="card"></div>
+
+<div id="table"></div>
+
+</div>
+
+<script>
+
+function calc(){
+
+let a=parseFloat(amount.value);
+let r=parseFloat(rate.value)/100/12;
+let m=parseFloat(months.value);
+
+if(isNaN(a)||isNaN(r)||isNaN(m)){
+final.innerText="⚠️ ادخل بيانات صحيحة";
+return;
+}
+
+let finalAmount=a*Math.pow(1+r,m);
+let monthlyProfit=a*r;
+
+final.innerText="💰 المبلغ النهائي: "+finalAmount.toFixed(2)+" جنيه";
+monthly.innerText="📅 العائد الشهري التقريبي: "+monthlyProfit.toFixed(2)+" جنيه";
+
+let balance=a;
+let html="<table><tr><th>الشهر</th><th>الرصيد</th></tr>";
+
+for(let i=1;i<=m;i++){
+balance*=1+r;
+html+="<tr><td>"+i+"</td><td>"+balance.toFixed(2)+"</td></tr>";
+}
+
+html+="</table>";
+
+table.innerHTML=html;
+
+}
+
+</script>
+
+</body>
+</html>
